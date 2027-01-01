@@ -132,3 +132,5 @@
 @media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}}
 
 .case-study-link{font-size:12px;font-weight:700;color:var(--subtext);text-decoration:underline;text-underline-offset:3px}.case-study-link:hover{color:var(--text)}
+
+.lab-link{font-size:12px;font-weight:700;margin:0}.lab-link a{color:var(--subtext);text-decoration:underline;text-underline-offset:3px}.lab-link a:hover{color:var(--text)}.blue-card-note{font-size:13px;margin:0 0 16px}.banner-links{display:flex;flex-direction:column;gap:12px;align-items:flex-end}.banner-links a{font:800 11px 'Space Grotesk',sans-serif;letter-spacing:.11em;color:#183349;border-bottom:2px solid #284a62;padding-bottom:5px;white-space:nowrap;text-decoration:none}.lab-outro .pill-button{margin-top:26px}

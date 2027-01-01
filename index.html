@@ -134,7 +134,7 @@
 
 @media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}}
 
-.case-study-link{font-size:12px;font-weight:700;color:var(--subtext);text-decoration:underline;text-underline-offset:3px}.case-study-link:hover{color:var(--text)}</style><script data-project-script>
+.case-study-link{font-size:12px;font-weight:700;color:var(--subtext);text-decoration:underline;text-underline-offset:3px}.case-study-link:hover{color:var(--text)}.lab-link{font-size:12px;font-weight:700;margin:0}.lab-link a{color:var(--subtext);text-decoration:underline;text-underline-offset:3px}.lab-link a:hover{color:var(--text)}.blue-card-note{font-size:13px;margin:0 0 16px}.banner-links{display:flex;flex-direction:column;gap:12px;align-items:flex-end}.banner-links a{font:800 11px 'Space Grotesk',sans-serif;letter-spacing:.11em;color:#183349;border-bottom:2px solid #284a62;padding-bottom:5px;white-space:nowrap;text-decoration:none}.lab-outro .pill-button{margin-top:26px}</style><script data-project-script>
 /*
  * THE PERSONAL INTERNET — JID
  * All personal information and project links can be edited here.
@@ -291,10 +291,33 @@ function initArticle(){
 }
 function initLab(){
   const bars=$$('#lab-chart .lab-bar');const range=$('#lab-range');const output=$('#lab-output');const label=$('#lab-range-value');const choices=$$('.lab-mode');let mode='growth';
-  const data={growth:[28,37,32,49,58,70],steady:[38,42,47,52,56,61]};
-  function update(){const multiplier=Number(range.value);const values=data[mode].map(v=>Math.min(96,Math.round(v*multiplier/100)));bars.forEach((b,i)=>{b.style.height=values[i]+'%';b.querySelector('span').textContent=values[i];});label.textContent=multiplier+'%';output.textContent=mode==='growth'?`In this invented sample, the later periods rise more sharply. At ${multiplier}% scale, the trend remains upward — but a trend alone does not explain its cause.`:`In this invented sample, every period rises gradually. At ${multiplier}% scale, the steadier pattern is easier to compare than individual spikes.`;}
+  const data={growth:[28,37,32,49,58,70],steady:[38,42,47,52,56,61],spike:[34,36,35,88,42,40]};
+  const insights={
+    growth:'The later periods rise more sharply, and the dip at P3 is easy to miss. A trend alone does not explain its cause, so the honest question is what changed after P3.',
+    steady:'Every period rises gradually, with no single moment doing the heavy lifting. Steadier patterns are easier to compare, and harder to dress up as drama.',
+    spike:'One period towers over the rest, then things settle back near where they started. A spike can be a breakthrough, a one-off event or a data error. The chart cannot tell you which.'
+  };
+  function update(){const multiplier=Number(range.value);const values=data[mode].map(v=>Math.min(96,Math.round(v*multiplier/100)));bars.forEach((b,i)=>{b.style.height=values[i]+'%';b.querySelector('span').textContent=values[i];});label.textContent=multiplier+'%';output.textContent=insights[mode]+' Illustrative data only, not real economic or client figures.';}
   choices.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;choices.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update();}));range?.addEventListener('input',update);if(range)update();
-  const ideaButton=$('#idea-shuffle');const ideaText=$('#idea-text');const ideas=['Can a small chart explain a big issue?','What would this headline look like as an infographic?','What is the simplest useful tool I could build next?','How might this story change if we start with the people?'];let ideaIndex=0;ideaButton?.addEventListener('click',()=>{ideaIndex=(ideaIndex+1)%ideas.length;ideaText.textContent=ideas[ideaIndex];});
+  const ideaButton=$('#idea-shuffle');const ideaText=$('#idea-text');
+  const ideas=[
+    'Can a small chart explain a big issue?',
+    'What would this headline look like as an infographic?',
+    'What is the simplest useful tool I could build next?',
+    'How might this story change if we start with the people?',
+    'What does a market trader know that a dashboard does not?',
+    'Can a 30-second bulletin carry one idea perfectly?',
+    'What would my patient records say about clean data?',
+    'How do you design for someone listening while cooking?',
+    'What is hiding in the last column of this spreadsheet?',
+    'Can a colour make a number feel urgent, or calm?',
+    'What would a newsroom look like if it were a small app?',
+    'How much of a story survives being read aloud once?',
+    'What can a football match teach a data analyst about patience?',
+    'If this chart could talk, what would it refuse to say?'
+  ];
+  let ideaIndex=0;
+  ideaButton?.addEventListener('click',()=>{let next=ideaIndex;while(next===ideaIndex)next=Math.floor(Math.random()*ideas.length);ideaIndex=next;ideaText.textContent=ideas[ideaIndex];});
   const blue=$('#blue-reveal');blue?.addEventListener('click',()=>{const panel=$('#blue-message');const next=panel.hidden;panel.hidden=!next;blue.setAttribute('aria-expanded',String(next));blue.innerHTML=next?'Hide the Blue Corner −':'Open the Blue Corner +';});
 }
 
